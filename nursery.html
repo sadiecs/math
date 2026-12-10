@@ -43,7 +43,8 @@ const ALL=()=>TOPICS.concat(MIX?[MIXT]:[]);
 const gq=()=>(TP.id==='mix'?P(TOPICS):TP).gen();
 function go(v,id){S.v=v;if(id){TP=ALL().find(x=>x.id===id);S.tab='learn';S.ex=gq()}scrollTo(0,0);render()}
 function start(){const seen=new Set(),qs=[];let g=0;while(qs.length<10&&g++<200){const q=gq();if(!seen.has(q.en)){seen.add(q.en);qs.push(q)}}S.T={qs,i:0,sc:0,p:null};S.tab='test';scrollTo(0,0);render()}
-function pick(j){const T=S.T,q=T.qs[T.i];T.p=j;if(q.o[j]===q.a)T.sc++;render()}
+function pick(j){const T=S.T,q=T.qs[T.i];T.p=j;const ok=q.o[j]===q.a;if(ok)T.sc++;render();autoNx(T,ok)}
+function autoNx(T,ok){const i=T.i;setTimeout(()=>{if(S.T===T&&S.v==='topic'&&S.tab==='test'&&T.i===i&&T.p!==null&&T.p!==-1&&!T.cf&&!T.end)nxt()},ok?1200:2200)}
 function nxt(){S.T.i++;S.T.p=null;scrollTo(0,0);render()}
 function render(){
 const LB=`<div class="lang">${[['both','EN+हिं'],['en','EN'],['hi','हिं']].map(([k,l])=>`<button class="${S.lang==k?'on':''}" onclick="S.lang='${k}';render()">${l}</button>`).join('')}</div>`;
