@@ -45,7 +45,8 @@ function go(v,id){S.mixSet=null;S.v=v;if(id){TP=ALL().find(x=>x.id===id);S.tab='
 const QN=()=>TP.id==='mix'?TOPICS.length*20:30;
 function mk(T,n){const seen=new Set(),qs=[];let g=0;while(qs.length<n&&g++<n*120){const q=T.gen(),k=q.en+'|'+q.a+'|'+(q.v||'');if(!seen.has(k)){seen.add(k);q.m=T.id;qs.push(q)}}return qs}
 function start(){const qs=TP.id==='mix'?sh((S.mixSet?TOPICS.filter(x=>S.mixSet.includes(x.id)):TOPICS).flatMap(T=>mk(T,20))):mk(TP,30);S.T={qs,i:0,sc:0,p:null,sk:0,lg:[]};S.tab='test';scrollTo(0,0);render()}
-function pick(j){const T=S.T,q=T.qs[T.i];T.p=j;const ok=q.o[j]===q.a;if(ok)T.sc++;T.lg.push({m:q.m,ok:ok?1:0,sk:0,t:Math.min(20,(Date.now()-(T.q0||Date.now())-(T.pd||0))/1000)});render()}
+function pick(j){const T=S.T,q=T.qs[T.i];T.p=j;const ok=q.o[j]===q.a;if(ok)T.sc++;T.lg.push({m:q.m,ok:ok?1:0,sk:0,t:Math.min(20,(Date.now()-(T.q0||Date.now())-(T.pd||0))/1000)});render();autoNx(T,ok)}
+function autoNx(T,ok){const i=T.i;setTimeout(()=>{if(S.T===T&&S.v==='topic'&&S.tab==='test'&&T.i===i&&T.p!==null&&T.p!==-1&&!T.cf&&!T.end)nxt()},ok?1200:2200)}
 function nxt(){S.T.i++;S.T.p=null;scrollTo(0,0);render()}
 function render(){
 const LB=`<div class="lang">${[['both','EN+हिं'],['en','EN'],['hi','हिं']].map(([k,l])=>`<button class="${S.lang==k?'on':''}" onclick="S.lang='${k}';render()">${l}</button>`).join('')}</div>`;
